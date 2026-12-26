@@ -1,0 +1,15 @@
+## Interface: 30300
+## Title: Elgracia |cff67ddceFrames|r
+## Title-ruRU: Elgracia |cff67ddceFrames|r — рамки персонажей
+## Notes: Настройка рамок, заклинаний и аур. Команда /bbf.
+## Author: Elgracia
+## Version: 1.1.0
+## SavedVariables: ElgraciaFramesDB
+## OptionalDeps: Dominos_Cast, LoseControl, HealBot, LibHealComm-4.0
+Core.lua
+Updates.lua
+Auras.lua
+Frames.lua
+Raid.lua
+Preview.lua
+Options.lua

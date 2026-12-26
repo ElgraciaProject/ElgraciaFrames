@@ -1,0 +1,28 @@
+name: Выпуск аддона
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Установить Lua 5.1
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y lua5.1
+      - name: Проверить версию, собрать и протестировать архив
+        run: python3 package.py --tag "$GITHUB_REF_NAME"
+      - name: Опубликовать выпуск
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/release.json \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "${GITHUB_REPOSITORY#*/} $GITHUB_REF_NAME" --notes-file RELEASE.md
